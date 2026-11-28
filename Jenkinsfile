@@ -1,3 +1,4 @@
+
 pipeline {
     agent any
 
@@ -11,15 +12,16 @@ pipeline {
 
         stage('Build & Execute Script') {
             steps {
-                echo 'Running test.java...'
-                bat 'test.java'
+                echo 'Compiling and running test.java...'
+                bat 'javac test.java'
+                bat 'java test'
             }
         }
 
         stage('Code Stability Check') {
             steps {
                 echo 'Verifying pipeline execution...'
-                bat 'echo "Java script executed successfully!"'
+                bat 'echo Java program executed successfully!'
             }
         }
     }
